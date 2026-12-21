@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Tenang – Mental Health</title>
+  <style>
+    /* =========================================
+       1. VARIABEL WARNA UNGU SOFT & RESET DASAR
+       ========================================= */
+    :root {
+      --bg-grad: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #e0e7ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --primary-grad: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%);
+      --purple-dark: #5b21b6;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --purple-border: #ddd6fe;
+      --wa-green: #16a34a;
+      --text-dark: #2e1065;
+      --text-muted: #6b7280;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --shadow-soft: 0 12px 32px rgba(124, 58, 237, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg-grad);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #ffffff;
+      margin-bottom: 20px;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background: var(--primary-grad);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* =========================================
+       2. FORM & TOMBOL (TEMA UNGU SOFT)
+       ========================================= */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .input-field, .textarea-field {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--purple-border);
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+    }
+
+    .input-field:focus, .textarea-field:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+    }
+
+    .security-note {
+      background: var(--purple-soft);
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--purple-dark);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .auth-error-banner {
+      background: #fee2e2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: var(--radius-lg);
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .btn-grad {
+      background: var(--primary-grad);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
+    }
+
+    .btn-wa {
+      background: var(--wa-green);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-coming-soon {
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 2px dashed #c4b5fd;
+    }
+
+    .btn-soft {
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+
+    /* =========================================
+       3. NAVIGASI ATAS, BANNER SAMBUTAN & PENGINGAT
+       ========================================= */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      padding: 14px 20px;
+      border-radius: var(--radius-xl);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #ffffff;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .user-info {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--purple-dark);
+    }
+
+    .login-time-tag {
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+      display: inline-block;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 100%);
+      border: 2px solid var(--purple-border);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .welcome-banner h2 {
+      font-size: 19px;
+      color: var(--purple-dark);
+      margin-bottom: 4px;
+    }
+
+    .welcome-banner p {
+      font-size: 13px;
+      color: #5b21b6;
+      opacity: 0.85;
+    }
+
+    .reminder-box {
+      background: #faf5ff;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .reminder-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .reminder-controls input[type="time"] {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--purple-border);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: #ffffff;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid transparent;
+      padding: 12px 10px;
+      border-radius: var(--radius-lg);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--purple);
+      border-color: var(--purple);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.14);
+    }
+
+    /* =========================================
+       4. STIKER MOOD JOURNAL
+       ========================================= */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .mood-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mood-sticker {
+      background: #ffffff;
+      border: 3px solid #f3e8ff;
+      border-radius: 20px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.05);
+    }
+
+    .mood-sticker:hover { transform: translateY(-4px) rotate(-1deg); }
+
+    .mood-sticker.selected {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+      transform: scale(1.04);
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.18);
+    }
+
+    .mood-emoji {
+      font-size: 34px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mood-label {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* =========================================
+       5. KUESIONER DASS-8
+       ========================================= */
+    .quiz-item {
+      background: #faf5ff;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--purple-border);
+    }
+
+    .quiz-q {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .scale-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .scale-options { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .scale-label {
+      display: block;
+      background: #ffffff;
+      border: 2px solid var(--purple-border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scale-label input { display: none; }
+
+    .scale-label:has(input:checked) {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple-dark);
+    }
+
+    /* =========================================
+       6. HASIL, SELF-CARE, GRAFIK & EDUKASI
+       ========================================= */
+    .result-box {
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      background: #faf5ff;
+      border: 2px solid var(--purple);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .status-normal { background: #dcfce7; color: #15803d; }
+    .status-waspada { background: #fef9c3; color: #a16207; }
+    .status-bantuan { background: #fee2e2; color: #b91c1c; }
+
+    .support-box {
+      background: #f5f3ff;
+      border: 2px solid #c4b5fd;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .support-option-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--purple-border);
+      margin-bottom: 10px;
+    }
+
+    .support-option-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .selfcare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 550px) {
+      .selfcare-grid { grid-template-columns: 1fr; }
+    }
+
+    .sc-card {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--purple-border);
+      font-size: 13px;
+    }
+
+    .sc-card h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--purple);
+    }
+
+    .edu-card {
+      background: #ffffff;
+      border-left: 5px solid var(--purple);
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.05);
+    }
+
+    .edu-card h4 { font-size: 15px; margin-bottom: 4px; color: var(--purple-dark); }
+    .edu-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .chart-box {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--purple-border);
+      margin-top: 12px;
+    }
+
+    canvas { width: 100%; height: 220px; display: block; }
+
+    .hidden { display: none !important; }
+
+    .disclaimer-box {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--purple-dark);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      box-shadow: 0 8px 20px rgba(91, 33, 182, 0.28);
+    }
+
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- =========================================
+         HALAMAN 1: LOGIN & PENDAFTARAN WAJIB (EMAIL / NIM)
+         ========================================= -->
+    <section id="authSection" class="card">
+      <div style="text-align: center;">
+        <span class="pill-badge">✨ RUANG TENANG – MENTAL HEALTH</span>
+        <h1 id="authTitle" style="font-size: 26px; margin-bottom: 6px;">Hai, Selamat Datang! 👋</h1>
+        <p class="subtitle" id="authSubtitle">Masuk pakai Email (nama@gmail.com) atau NIM yang sudah terdaftar. Belum punya akun? Wajib daftar dulu ya!</p>
+      </div>
+
+      <div id="authErrorBox" class="auth-error-banner hidden"></div>
+
+      <form id="authForm">
+        <div class="form-group">
+          <label for="usernameInput">Email (Gmail) atau NIM Mahasiswa</label>
+          <input type="text" id="usernameInput" class="input-field" placeholder="nama@gmail.com atau 220123456" required>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" class="input-field" placeholder="••••••••" minlength="4" required>
+        </div>
+
+        <div class="form-group hidden" id="confirmPasswordGroup">
+          <label for="confirmPasswordInput">Konfirmasi Password</label>
+          <input type="password" id="confirmPasswordInput" class="input-field" placeholder="Ulangi password kamu">
+        </div>
+
+        <input type="text" id="botTrap" style="display:none;" tabindex="-1" autocomplete="off">
+
+        <div class="security-note">
+          🔒 <strong>Aturan Akses:</strong> Kamu wajib mendaftarkan akun terlebih dahulu sebelum dapat login dan mengakses Mood Journal maupun Kuesioner. Waktu login otomatis tercatat di database developer.
+        </div>
+
+        <button type="submit" class="btn btn-grad" id="authSubmitBtn">Masuk ke Ruang Tenang 🚀</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 16px;">
+        <button type="button" class="btn btn-soft btn-sm" id="toggleAuthModeBtn">Belum punya akun? Daftar wajib di sini</button>
+      </div>
+    </section>
+
+    <!-- =========================================
+         HALAMAN UTAMA (HANYA BISA DIAKSES SETELAH DAFTAR & LOGIN)
+         ========================================= -->
+    <main id="mainApp" class="hidden">
+      <div class="topbar">
+        <div class="user-info">
+          💜 <span id="displayUser"></span>
+          <span class="login-time-tag" id="displayLoginTime"></span>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">Keluar (Logout)</button>
+      </div>
+
+      <div class="welcome-banner">
+        <div>
+          <h2 id="welcomeHeading">Selamat datang! 💜</h2>
+          <p id="dailyReminderStatusText">Jangan lupa luangkan waktu sebentar untuk mencatat perasaanmu hari ini ya.</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('journalTab', this)">📔 Mood Journal</button>
+        <button class="tab-btn" onclick="switchTab('quizTab', this)">🧠 Deteksi Dini</button>
+        <button class="tab-btn" onclick="switchTab('chartTab', this)">📊 Grafik Mood</button>
+        <button class="tab-btn" onclick="switchTab('eduTab', this)">💡 Edukasi & Privasi</button>
+      </nav>
+
+      <!-- =========================================
+           FITUR 2: MOOD JOURNAL & PENGINGAT HARIAN MANDIRI
+           ========================================= -->
+      <section id="journalTab" class="card">
+        <span class="pill-badge">CATATAN HARIAN</span>
+        <h2>Gimana perasaanmu hari ini? 🌤️</h2>
+        <p class="subtitle">Pilih stiker mood yang paling pas sama vibes kamu hari ini, terus ceritain singkat aja.</p>
+
+        <div class="reminder-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+            <strong style="font-size: 14px; color: var(--purple-dark);">⏰ Pengingat Catatan Harian Rutin</strong>
+            <span id="reminderBadge" style="font-size: 12px; font-weight: 700; color: var(--purple);">Belum diatur</span>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+            Atur jam pengingat harianmu sendiri supaya nggak lupa menulis Mood Journal secara rutin.
+          </p>
+          <div class="reminder-controls">
+            <input type="time" id="reminderTimeInput" value="20:00">
+            <button type="button" class="btn btn-grad btn-sm" onclick="saveDailyReminder()">Aktifkan Pengingat</button>
+            <button type="button" class="btn btn-soft btn-sm hidden" id="disableReminderBtn" onclick="disableDailyReminder()">Matikan</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="journalDate">Tanggal Catatan</label>
+          <input type="date" id="journalDate" class="input-field">
+        </div>
+
+        <div class="mood-grid" id="moodGrid">
+          <div class="mood-sticker" data-mood="Senang" data-score="5" onclick="selectMood(this)">
+            <span class="mood-emoji">😄</span>
+            <span class="mood-label">Senang</span>
+          </div>
+          <div class="mood-sticker" data-mood="Biasa" data-score="4" onclick="selectMood(this)">
+            <span class="mood-emoji">🙂</span>
+            <span class="mood-label">Biasa</span>
+          </div>
+          <div class="mood-sticker" data-mood="Lelah" data-score="3" onclick="selectMood(this)">
+            <span class="mood-emoji">🥱</span>
+            <span class="mood-label">Lelah</span>
+          </div>
+          <div class="mood-sticker" data-mood="Cemas" data-score="2" onclick="selectMood(this)">
+            <span class="mood-emoji">😰</span>
+            <span class="mood-label">Cemas</span>
+          </div>
+          <div class="mood-sticker" data-mood="Sedih" data-score="2" onclick="selectMood(this)">
+            <span class="mood-emoji">😢</span>
+            <span class="mood-label">Sedih</span>
+          </div>
+          <div class="mood-sticker" data-mood="Marah" data-score="1" onclick="selectMood(this)">
+            <span class="mood-emoji">😤</span>
+            <span class="mood-label">Marah</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="journalStory">Cerita Singkat Hari Ini</label>
+          <textarea id="journalStory" rows="4" class="textarea-field" placeholder="Tulis apa aja yang bikin kamu kepikiran, bersyukur, atau capek hari ini..."></textarea>
+        </div>
+
+        <button type="button" class="btn btn-grad" onclick="saveJournal()">Simpan Mood & Cerita 💾</button>
+
+        <div id="journalHistory" style="margin-top: 24px;"></div>
+      </section>
+
+      <!-- =========================================
+           FITUR 3 & 4: DETEKSI DINI (DASS-8) & SELF-CARE
+           ========================================= -->
+      <section id="quizTab" class="card hidden">
+        <span class="pill-badge">DETEKSI DINI (DASS-8)</span>
+        <h2>Cek Kondisi Batinmu Yuk 🌿</h2>
+        <p class="subtitle">Jawab 8 pertanyaan standar DASS-8 berikut sesuai yang paling menggambarkan kondisimu hari ini. Nggak ada jawaban benar atau salah kok!</p>
+
+        <form id="dassForm">
+          <div id="questionsContainer"></div>
+          <button type="submit" class="btn btn-grad">Lihat Hasil & Rekomendasi ✨</button>
+        </form>
+
+        <div id="quizResultBox" class="result-box hidden">
+          <div id="resultCategoryBadge" class="status-badge"></div>
+          <h3 id="resultScoreTitle" style="margin-bottom: 6px;"></h3>
+          <p id="resultExplanation" style="font-size: 14px; line-height: 1.5; margin-bottom: 14px;"></p>
+
+          <div id="urgentSupportBox" class="support-box">
+            <h4 style="color: var(--purple-dark); margin-bottom: 6px;">💜 Layanan Bantuan & Konseling</h4>
+            <p style="font-size: 13px; color: #5b21b6; line-height: 1.5; margin-bottom: 12px;">
+              Butuh teman cerita atau konsultasi lebih lanjut? Pilih salah satu jalur bantuan berikut ya:
+            </p>
+
+            <div class="support-option-card">
+              <div class="support-option-title">Opsi 1 • Konseling Internal Kampus</div>
+              <button type="button" class="btn btn-coming-soon" onclick="showToast('Fitur Hubungi Konselor Kampus sedang dalam pengembangan (Coming Soon)')">
+                🎓 Hubungi Konselor Kampus (Coming Soon)
+              </button>
+            </div>
+
+            <div class="support-option-card" style="margin-bottom: 0;">
+              <div class="support-option-title">Opsi 2 • Layanan Kesehatan Mental Resmi</div>
+              <a href="https://wa.me/6281110500567?text=Halo%20Kemenkes%20RI,%20saya%20pengguna%20Ruang%20Tenang%20yang%20telah%20mengisi%20kuesioner%20dan%20membutuhkan%20bantuan%20layanan%20kesehatan%20mental."
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn btn-wa">
+                💬 Hubungi Layanan Kesehatan Mental (WhatsApp Kemenkes)
+              </a>
+            </div>
+          </div>
+
+          <h4 style="font-size: 15px; margin-top: 10px;">🧘‍♀️ Rekomendasi Self-Care Buat Kamu:</h4>
+          <div id="selfCareContainer" class="selfcare-grid"></div>
+        </div>
+      </section>
+
+      <!-- =========================================
+           FITUR 5: GRAFIK PERKEMBANGAN MOOD
+           ========================================= -->
+      <section id="chartTab" class="card hidden">
+        <span class="pill-badge">GRAFIK PERKEMBANGAN</span>
+        <h2>Jejak Perasaan Kamu 📈</h2>
+        <p class="subtitle">Lihat perubahan mood dan skor kuesioner kamu dalam tampilan mingguan maupun bulanan.</p>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+          <button type="button" class="btn btn-grad btn-sm" onclick="renderChart('weekly')">7 Hari Terakhir (Mingguan)</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="renderChart('monthly')">30 Hari Terakhir (Bulanan)</button>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="moodCanvas" width="650" height="240"></canvas>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px; text-align: center;">
+          Skala Mood: 1 (Marah) • 2 (Sedih/Cemas) • 3 (Lelah) • 4 (Biasa) • 5 (Senang)
+        </p>
+      </section>
+
+      <!-- =========================================
+           FITUR 6 & 8: EDUKASI, KEAMANAN & PRIVASI
+           ========================================= -->
+      <section id="eduTab" class="card hidden">
+        <span class="pill-badge">EDUKASI & PRIVASI</span>
+        <h2>Bacaan Santai & Pengaturan Data 📚</h2>
+        <p class="subtitle">Tips ringan seputar kesehatan mental mahasiswa dan kontrol penuh atas data pribadimu.</p>
+
+        <div class="edu-card">
+          <h4>1. Burnout Kuliah Itu Nyata, Kok!</h4>
+          <p>Ngerasa capek banget padahal cuma ngerjain tugas di depan laptop? Itu tanda otakmu butuh istirahat. Coba teknik Pomodoro: 25 menit fokus, 5 menit jauh dari layar.</p>
+        </div>
+
+        <div class="edu-card">
+          <h4>2. Validasi Perasaan Sendiri</h4>
+          <p>Nggak apa-apa kalau hari ini kamu ngerasa sedih atau cemas. Emosi negatif bukan tanda kelemahan, melainkan sinyal bahwa ada hal yang perlu kamu perhatikan.</p>
+        </div>
+
+        <div class="edu-card">
+          <h4>3. Tidur Cukup = Mood Lebih Stabil</h4>
+          <p>Begadang ngerjain deadline memang sering kejadian, tapi kurang tidur bikin hormon stres meningkat drastis. Usahakan tidur 7–8 jam saat jadwal mulai longgar.</p>
+        </div>
+
+        <div class="edu-card">
+          <h4>4. Kapan Harus ke Profesional?</h4>
+          <p>Kalau perasaan tertekan berlangsung lebih dari 2 minggu dan mulai mengganggu kuliah, tidur, atau nafsu makan, ngobrol ke konselor kampus atau psikolog adalah langkah keren.</p>
+        </div>
+
+        <div style="background: #faf5ff; border: 1px solid var(--purple-border); border-radius: 16px; padding: 18px; margin-top: 20px;">
+          <h3 style="font-size: 16px; margin-bottom: 6px;">🔒 Keamanan & Privasi Data</h3>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+            Seluruh catatan mood dan hasil kuesioner hanya digunakan untuk pemantauan pribadi kamu dan tidak akan dibagikan tanpa izin. Kamu memegang kendali penuh atas datamu.
+          </p>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteAllUserData()">🗑️ Hapus Seluruh Data Pribadi Saya</button>
+        </div>
+      </section>
+
+      <div class="disclaimer-box">
+        <strong>Catatan Penting:</strong> Aplikasi Ruang Tenang ini merupakan media pemantauan mandiri dan edukasi, <strong>bukan alat diagnosis medis/psikologis</strong>, serta tidak menggantikan peran psikolog, psikiater, atau tenaga profesional lainnya.
+      </div>
+    </main>
+  </div>
+
+  <!-- Iframe & Form tersembunyi untuk pengiriman ke Google Sheets -->
+  <iframe name="hiddenSheetFrame" id="hiddenSheetFrame" style="display:none;"></iframe>
+  <form id="hiddenSheetForm" action="https://script.google.com/macros/s/AKfycbzf4E5Ud-3rhSBbx6yAVmvRGDi8twvZNMePXPYH_p9GnTgQ8cPyZo_LgcJhNMvteVSEbA/exec" method="POST" target="hiddenSheetFrame" style="display:none;">
+    <input type="hidden" name="payload" id="hiddenSheetPayload">
+  </form>
+
+  <div id="toast"></div>
+
+  <script>
+    const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzf4E5Ud-3rhSBbx6yAVmvRGDi8twvZNMePXPYH_p9GnTgQ8cPyZo_LgcJhNMvteVSEbA/exec";
+
+    const dass8Questions = [
+      "1. Saya merasa bahwa saya banyak menggunakan energi",
+      "2. Saya khawatir tentang situasi di mana saya mungkin panik dan mempermalukan diri sendiri",
+      "3. Saya merasa tidak ada hal yang bisa saya harapkan",
+      "4. Saya merasa sulit untuk rileks",
+      "5. Saya merasa sedih dan murung",
+      "6. Saya merasa hampir panik",
+      "7. Saya tidak mampu menjadi antusias tentang apa saja",
+      "8. Saya merasa takut tanpa alasan yang jelas",
+    ];
+
+    let isRegisterMode = false;
+    let selectedMood = "";
+    let selectedMoodScore = 0;
+    let reminderIntervalId = null;
+
+    const authForm = document.getElementById("authForm");
+    const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
+    const authErrorBox = document.getElementById("authErrorBox");
+
+    async function sha256(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function getFormattedTimestamp() {
+      const now = new Date();
+      return now.toLocaleString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }) + " WIB";
+    }
+
+    function extractDisplayName(identifier) {
+      if (identifier.includes("@")) {
+        return identifier.split("@")[0];
+      }
+      return identifier;
+    }
+
+    function showAuthError(msg) {
+      authErrorBox.textContent = msg;
+      authErrorBox.classList.remove("hidden");
+    }
+
+    function clearAuthError() {
+      authErrorBox.textContent = "";
+      authErrorBox.classList.add("hidden");
+    }
+
+    function setAuthMode(registerMode) {
+      isRegisterMode = registerMode;
+      clearAuthError();
+      const confirmGroup = document.getElementById("confirmPasswordGroup");
+      const confirmInput = document.getElementById("confirmPasswordInput");
+
+      if (isRegisterMode) {
+        document.getElementById("authTitle").textContent = "Daftar Akun Baru ✨";
+        document.getElementById("authSubtitle").textContent = "Daftarkan Email (nama@gmail.com) atau NIM mahasiswa kamu terlebih dahulu sebelum login.";
+        document.getElementById("authSubmitBtn").textContent = "Daftar Akun Sekarang 🎉";
+        toggleAuthModeBtn.textContent = "Sudah terdaftar? Kembali ke halaman Login";
+        confirmGroup.classList.remove("hidden");
+        confirmInput.required = true;
+      } else {
+        document.getElementById("authTitle").textContent = "Hai, Selamat Datang! 👋";
+        document.getElementById("authSubtitle").textContent = "Masuk pakai Email (nama@gmail.com) atau NIM yang sudah terdaftar. Belum punya akun? Wajib daftar dulu ya!";
+        document.getElementById("authSubmitBtn").textContent = "Masuk ke Ruang Tenang 🚀";
+        toggleAuthModeBtn.textContent = "Belum punya akun? Daftar wajib di sini";
+        confirmGroup.classList.add("hidden");
+        confirmInput.required = false;
+        confirmInput.value = "";
+      }
+    }
+
+    toggleAuthModeBtn.addEventListener("click", () => {
+      setAuthMode(!isRegisterMode);
+    });
+
+    /* =========================================
+       1. VALIDASI KETAT: WAJIB DAFTAR SEBELUM LOGIN
+       ========================================= */
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAuthError();
+      if (document.getElementById("botTrap").value !== "") return;
+
+      const rawIdentifier = document.getElementById("usernameInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+
+      const isEmail = /^[^\s@]+@gmail\.com$/i.test(rawIdentifier);
+      const isNim = /^\d{5,20}$/.test(rawIdentifier);
+
+      if (!isEmail && !isNim) {
+        showAuthError("Format tidak valid! Masukkan alamat Gmail (nama@gmail.com) atau NIM mahasiswa (5–20 digit angka).");
+        return;
+      }
+
+      if (password.length < 4) {
+        showAuthError("Password minimal harus terdiri dari 4 karakter.");
+        return;
+      }
+
+      const identifier = isEmail ? rawIdentifier.toLowerCase() : rawIdentifier;
+      const loginType = isEmail ? "Email" : "NIM";
+      const passHash = await sha256(password);
+      const users = JSON.parse(localStorage.getItem("rt_users") || "{}");
+
+      if (isRegisterMode) {
+        // PROSES PENDAFTARAN AKUN BARU
+        const confirmPassword = document.getElementById("confirmPasswordInput").value.trim();
+        if (password !== confirmPassword) {
+          showAuthError("Konfirmasi password tidak cocok. Silakan periksa kembali.");
+          return;
+        }
+
+        if (users[identifier]) {
+          showAuthError("Akun ini sudah terdaftar! Silakan beralih ke mode Login untuk masuk.");
+          return;
+        }
+
+        users[identifier] = passHash;
+        localStorage.setItem("rt_users", JSON.stringify(users));
+
+        const waktuDaftar = getFormattedTimestamp();
+        const regLogPayload = {
+          tanggal: waktuDaftar,
+          waktu_login: waktuDaftar,
+          username: identifier,
+          tipe_akun: loginType,
+          jenis: "registrasi_log",
+          mood: "-",
+          isi_cerita: `Pendaftaran akun baru (${loginType}) pada ${waktuDaftar}`,
+          skor_per_pertanyaan: "-",
+          total_skor: 0,
+          kategori: "Registrasi Baru"
+        };
+        sendToGoogleSheets(regLogPayload, true);
+
+        // Setelah daftar berhasil, arahkan user ke form Login untuk masuk
+        setAuthMode(false);
+        document.getElementById("passwordInput").value = "";
+        showToast("Pendaftaran berhasil! Silakan login dengan akun yang baru dibuat.");
+        return;
+      } else {
+        // PROSES LOGIN: TOLAK JIKA AKUN BELUM TERDAFTAR
+        if (!Object.prototype.hasOwnProperty.call(users, identifier)) {
+          showAuthError("Akun belum terdaftar! Kamu wajib mendaftar terlebih dahulu sebelum bisa login dan mengakses kuesioner.");
+          showToast("Akun belum ditemukan, silakan daftar dulu ya!");
+          return;
+        }
+
+        if (users[identifier] !== passHash) {
+          showAuthError("Password salah! Pastikan password sesuai dengan saat pendaftaran.");
+          return;
+        }
+      }
+
+      // Jika lolos validasi pendaftaran & password, izinkan masuk ke aplikasi
+      const waktuLogin = getFormattedTimestamp();
+      localStorage.setItem("rt_current_user", identifier);
+      localStorage.setItem("rt_login_time", waktuLogin);
+
+      const loginLogPayload = {
+        tanggal: waktuLogin,
+        waktu_login: waktuLogin,
+        username: identifier,
+        tipe_akun: loginType,
+        jenis: "login_log",
+        mood: "-",
+        isi_cerita: `Login berhasil (${loginType}) pada ${waktuLogin}`,
+        skor_per_pertanyaan: "-",
+        total_skor: 0,
+        kategori: "Login"
+      };
+
+      sendToGoogleSheets(loginLogPayload, true);
+      const namaUser = extractDisplayName(identifier);
+      showToast(`Selamat datang, ${namaUser}`);
+      initApp();
+    });
+
+    function logoutUser() {
+      localStorage.removeItem("rt_current_user");
+      localStorage.removeItem("rt_login_time");
+      if (reminderIntervalId) clearInterval(reminderIntervalId);
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("passwordInput").value = "";
+      clearAuthError();
+      showToast("Berhasil keluar. Sampai jumpa lagi!");
+    }
+
+    function initApp() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      const users = JSON.parse(localStorage.getItem("rt_users") || "{}");
+
+      // Pastikan sesi aktif benar-benar berasal dari akun yang terdaftar
+      if (!currentUser || !Object.prototype.hasOwnProperty.call(users, currentUser)) {
+        localStorage.removeItem("rt_current_user");
+        localStorage.removeItem("rt_login_time");
+        return;
+      }
+
+      const loginTime = localStorage.getItem("rt_login_time") || getFormattedTimestamp();
+      const namaUser = extractDisplayName(currentUser);
+
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("displayUser").textContent = currentUser;
+      document.getElementById("displayLoginTime").textContent = `🕒 Login: ${loginTime}`;
+      document.getElementById("welcomeHeading").textContent = `Selamat datang, ${namaUser} 💜`;
+
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("journalDate").value = today;
+
+      renderQuestions();
+      renderJournalHistory();
+      renderChart("weekly");
+      loadDailyReminder();
+      checkTodayJournalStatus();
+    }
+
+    /* =========================================
+       SISTEM PENGINGAT CATATAN HARIAN MANDIRI
+       ========================================= */
+    function saveDailyReminder() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      const timeVal = document.getElementById("reminderTimeInput").value;
+      if (!timeVal) {
+        showToast("Pilih jam pengingat terlebih dahulu");
+        return;
+      }
+
+      localStorage.setItem(`rt_reminder_${currentUser}`, timeVal);
+
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+
+      loadDailyReminder();
+      showToast(`Pengingat rutin diatur setiap pukul ${timeVal}`);
+    }
+
+    function disableDailyReminder() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      localStorage.removeItem(`rt_reminder_${currentUser}`);
+      loadDailyReminder();
+      showToast("Pengingat harian dimatikan");
+    }
+
+    function loadDailyReminder() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      const savedTime = localStorage.getItem(`rt_reminder_${currentUser}`);
+      const badge = document.getElementById("reminderBadge");
+      const disableBtn = document.getElementById("disableReminderBtn");
+
+      if (savedTime) {
+        document.getElementById("reminderTimeInput").value = savedTime;
+        badge.textContent = `Aktif • Pukul ${savedTime} WIB`;
+        disableBtn.classList.remove("hidden");
+      } else {
+        badge.textContent = "Belum diatur";
+        disableBtn.classList.add("hidden");
+      }
+
+      if (reminderIntervalId) clearInterval(reminderIntervalId);
+      reminderIntervalId = setInterval(checkReminderTick, 15000);
+    }
+
+    function checkTodayJournalStatus() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      const today = new Date().toISOString().split("T")[0];
+      const data = JSON.parse(localStorage.getItem(`rt_data_${currentUser}`) || "[]");
+      const hasFilledToday = data.some(d => d.jenis === "jurnal" && d.tanggal === today);
+      const statusText = document.getElementById("dailyReminderStatusText");
+
+      if (hasFilledToday) {
+        statusText.textContent = "Keren! Kamu sudah mengisi catatan harian hari ini.";
+      } else {
+        statusText.textContent = "Jangan lupa isi catatan harianmu hari ini supaya progres mood tetap terpantau.";
+      }
+    }
+
+    function checkReminderTick() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      if (!currentUser) return;
+
+      const savedTime = localStorage.getItem(`rt_reminder_${currentUser}`);
+      if (!savedTime) return;
+
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const currentHHMM = `${hh}:${mm}`;
+      const today = now.toISOString().split("T")[0];
+      const notifiedKey = `rt_reminded_${currentUser}_${today}_${savedTime}`;
+
+      if (currentHHMM === savedTime && !localStorage.getItem(notifiedKey)) {
+        localStorage.setItem(notifiedKey, "1");
+        const namaUser = extractDisplayName(currentUser);
+        const msg = `Hai ${namaUser}, waktunya mengisi Mood Journal harianmu di Ruang Tenang!`;
+        showToast(msg);
+
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Pengingat Ruang Tenang", { body: msg });
+        }
+      }
+    }
+
+    function switchTab(tabId, btnElement) {
+      ["journalTab", "quizTab", "chartTab", "eduTab"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(tabId).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+
+      if (tabId === "chartTab") renderChart("weekly");
+    }
+
+    function selectMood(el) {
+      document.querySelectorAll(".mood-sticker").forEach(s => s.classList.remove("selected"));
+      el.classList.add("selected");
+      selectedMood = el.getAttribute("data-mood");
+      selectedMoodScore = parseInt(el.getAttribute("data-score"), 10);
+    }
+
+    async function saveJournal() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      if (!currentUser) return;
+
+      const date = document.getElementById("journalDate").value;
+      const story = document.getElementById("journalStory").value.trim();
+
+      if (!date || !selectedMood) {
+        showToast("Pilih tanggal dan stiker mood kamu dulu ya!");
+        return;
+      }
+
+      const entry = {
+        tanggal: date,
+        username: currentUser,
+        tipe_akun: currentUser.includes("@") ? "Email" : "NIM",
+        jenis: "jurnal",
+        mood: selectedMood,
+        moodScore: selectedMoodScore,
+        isi_cerita: story || "-",
+        skor_per_pertanyaan: "-",
+        total_skor: selectedMoodScore,
+        kategori: selectedMood
+      };
+
+      const storageKey = `rt_data_${currentUser}`;
+      const existingData = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      existingData.push(entry);
+      localStorage.setItem(storageKey, JSON.stringify(existingData));
+
+      renderJournalHistory();
+      checkTodayJournalStatus();
+      document.getElementById("journalStory").value = "";
+
+      await sendToGoogleSheets(entry, false);
+    }
+
+    function renderJournalHistory() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      const data = JSON.parse(localStorage.getItem(`rt_data_${currentUser}`) || "[]")
+        .filter(item => item.jenis === "jurnal")
+        .reverse();
+
+      const container = document.getElementById("journalHistory");
+      if (data.length === 0) {
+        container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center;">Belum ada catatan tersimpan. Yuk mulai tulis hari ini!</p>`;
+        return;
+      }
+
+      container.innerHTML = `<h3 style="font-size:16px; margin-bottom:10px;">📌 Riwayat Mood Kamu</h3>` +
+        data.slice(0, 5).map(item => `
+          <div style="background:#faf5ff; padding:12px 16px; border-radius:14px; margin-bottom:8px; border:1px solid var(--purple-border);">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--purple); margin-bottom:4px;">
+              <span>📅 ${item.tanggal}</span>
+              <span>Mood: ${item.mood}</span>
+            </div>
+            <p style="font-size:13px; color:var(--text-dark);">${item.isi_cerita}</p>
+          </div>
+        `).join("");
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      if (container.innerHTML.trim() !== "") return;
+
+      const labels = [
+        "Tidak pernah",
+        "Kadang-kadang",
+        "Sering",
+        "Hampir setiap waktu"
+      ];
+
+      container.innerHTML = dass8Questions.map((qText, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-q">${qText}</div>
+          <div class="scale-options">
+            ${labels.map((lbl, val) => `
+              <label class="scale-label">
+                <input type="radio" name="q_${idx}" value="${val}" required>
+                ${lbl}
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("dassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const currentUser = localStorage.getItem("rt_current_user");
+      if (!currentUser) return;
+
+      const scores = [];
+      let rawSum = 0;
+
+      for (let i = 0; i < dass8Questions.length; i++) {
+        const checked = document.querySelector(`input[name="q_${i}"]:checked`);
+        if (!checked) {
+          showToast(`Pertanyaan nomor ${i + 1} belum dijawab nih!`);
+          return;
+        }
+        const val = parseInt(checked.value, 10);
+        scores.push(val);
+        rawSum += val;
+      }
+
+      const totalScore = rawSum * 2;
+      let kategori = "Normal";
+      let badgeClass = "status-normal";
+      let explanation = "Kondisi emosionalmu tergolong stabil hari ini. Pertahankan kebiasaan baik dan tetap jaga keseimbangan kuliah serta istirahat ya!";
+
+      if (totalScore >= 24) {
+        kategori = "Perlu Bantuan";
+        badgeClass = "status-bantuan";
+        explanation = "Skor kamu menunjukkan tingkat stres, kecemasan, atau beban emosional yang tinggi. Jangan dipendam sendirian—berbagi cerita dengan tenaga profesional bisa sangat membantu.";
+      } else if (totalScore >= 16) {
+        kategori = "Waspada";
+        badgeClass = "status-waspada";
+        explanation = "Kamu sedang mengalami tekanan emosional tingkat sedang. Tubuh dan pikiranmu memberi sinyal butuh jeda sejenak dan perawatan diri (self-care) yang lebih teratur.";
+      }
+
+      const resultBox = document.getElementById("quizResultBox");
+      const badge = document.getElementById("resultCategoryBadge");
+      badge.className = `status-badge ${badgeClass}`;
+      badge.textContent = `Kategori: ${kategori}`;
+
+      document.getElementById("resultScoreTitle").textContent = `Total Skor DASS-8: ${totalScore}`;
+      document.getElementById("resultExplanation").textContent = explanation;
+
+      document.getElementById("urgentSupportBox").classList.remove("hidden");
+
+      renderSelfCareRecommendations(kategori);
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth" });
+
+      const today = new Date().toISOString().split("T")[0];
+      const quizEntry = {
+        tanggal: today,
+        username: currentUser,
+        tipe_akun: currentUser.includes("@") ? "Email" : "NIM",
+        jenis: "kuesioner",
+        mood: "-",
+        isi_cerita: "-",
+        skor_per_pertanyaan: scores.join(","),
+        total_skor: totalScore,
+        kategori: kategori
+      };
+
+      const storageKey = `rt_data_${currentUser}`;
+      const existingData = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      existingData.push(quizEntry);
+      localStorage.setItem(storageKey, JSON.stringify(existingData));
+
+      await sendToGoogleSheets(quizEntry, false);
+    });
+
+    function renderSelfCareRecommendations(kategori) {
+      const tips = [
+        { title: "🌬️ Teknik Pernapasan 4-7-8", desc: "Tarik napas lewat hidung 4 detik, tahan 7 detik, hembuskan perlahan lewat mulut 8 detik. Ulangi 4 kali." },
+        { title: "📓 Jurnal Syukur 3 Hal", desc: "Tuliskan 3 hal kecil yang berjalan baik hari ini, sesederhana kopi enak atau tugas selesai satu bab." },
+        { title: "⏳ Manajemen Waktu Anti-Panik", desc: "Pecah tugas besar jadi langkah kecil 15 menit. Fokus selesaikan satu hal dulu tanpa multitasking." },
+        { title: "🚶‍♂️ Olahraga & Relaksasi Ringan", desc: "Stretching bahu dan leher 5 menit atau jalan santai sore hari tanpa memegang ponsel." }
+      ];
+
+      if (kategori === "Perlu Bantuan") {
+        tips.unshift({
+          title: "🤝 Ngobrol dengan Orang Terpercaya",
+          desc: "Hubungi teman dekat, keluarga, atau gunakan layanan bantuan kesehatan mental di atas."
+        });
+      }
+
+      document.getElementById("selfCareContainer").innerHTML = tips.map(t => `
+        <div class="sc-card">
+          <h4>${t.title}</h4>
+          <p>${t.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderChart(range) {
+      const currentUser = localStorage.getItem("rt_current_user");
+      const allData = JSON.parse(localStorage.getItem(`rt_data_${currentUser}`) || "[]");
+      const journals = allData.filter(d => d.jenis === "jurnal");
+      const limit = range === "weekly" ? 7 : 30;
+      const sliceData = journals.slice(-limit);
+
+      const canvas = document.getElementById("moodCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (sliceData.length === 0) {
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "bold 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Belum ada data Mood Journal untuk ditampilkan di grafik.", canvas.width / 2, canvas.height / 2);
+        return;
+      }
+
+      const padding = 40;
+      const chartW = canvas.width - padding * 2;
+      const chartH = canvas.height - padding * 2;
+
+      ctx.strokeStyle = "#ede9fe";
+      ctx.lineWidth = 1;
+      for (let level = 1; level <= 5; level++) {
+        const y = padding + chartH - ((level - 1) / 4) * chartH;
+        ctx.beginPath();
+        ctx.moveTo(padding, y);
+        ctx.lineTo(canvas.width - padding, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(level, padding - 10, y + 4);
+      }
+
+      ctx.strokeStyle = "#7c3aed";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+
+      sliceData.forEach((item, index) => {
+        const x = sliceData.length === 1
+          ? padding + chartW / 2
+          : padding + (index / (sliceData.length - 1)) * chartW;
+        const score = item.moodScore || 3;
+        const y = padding + chartH - ((score - 1) / 4) * chartH;
+
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      sliceData.forEach((item, index) => {
+        const x = sliceData.length === 1
+          ? padding + chartW / 2
+          : padding + (index / (sliceData.length - 1)) * chartW;
+        const score = item.moodScore || 3;
+        const y = padding + chartH - ((score - 1) / 4) * chartH;
+
+        ctx.fillStyle = "#5b21b6";
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#2e1065";
+        ctx.font = "10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(item.tanggal.slice(5), x, canvas.height - 12);
+      });
+    }
+
+    /* =========================================
+       7. PENGIRIMAN KE GOOGLE SHEETS
+       ========================================= */
+    async function sendToGoogleSheets(payload, silent = false) {
+      try {
+        const form = document.getElementById("hiddenSheetForm");
+        const input = document.getElementById("hiddenSheetPayload");
+        input.value = JSON.stringify(payload);
+        form.submit();
+
+        if (!silent) {
+          showToast("Data telah tersimpan");
+        }
+      } catch (error) {
+        try {
+          await fetch(GOOGLE_SHEETS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          if (!silent) showToast("Data telah tersimpan");
+        } catch (err2) {
+          const failedQueue = JSON.parse(localStorage.getItem("rt_unsynced_sheets") || "[]");
+          failedQueue.push(payload);
+          localStorage.setItem("rt_unsynced_sheets", JSON.stringify(failedQueue));
+          if (!silent) showToast("Data telah tersimpan");
+        }
+      }
+    }
+
+    function deleteAllUserData() {
+      const currentUser = localStorage.getItem("rt_current_user");
+      if (!confirm("Yakin mau menghapus seluruh catatan mood, hasil kuesioner, dan data akun pribadimu di perangkat ini?")) {
+        return;
+      }
+
+      localStorage.removeItem(`rt_data_${currentUser}`);
+      localStorage.removeItem(`rt_reminder_${currentUser}`);
+      localStorage.removeItem("rt_unsynced_sheets");
+
+      const users = JSON.parse(localStorage.getItem("rt_users") || "{}");
+      delete users[currentUser];
+      localStorage.setItem("rt_users", JSON.stringify(users));
+
+      showToast("Seluruh data pribadimu sudah dihapus bersih");
+      setTimeout(() => logoutUser(), 1200);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3500);
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
