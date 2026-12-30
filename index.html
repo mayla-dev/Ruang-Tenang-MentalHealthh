@@ -359,7 +359,7 @@
     }
 
     /* =========================================
-       5. KUESIONER DASS-8
+       5. KUESIONER 
        ========================================= */
     .quiz-item {
       background: #faf5ff;
@@ -675,12 +675,12 @@
       </section>
 
       <!-- =========================================
-           FITUR 3 & 4: DETEKSI DINI (DASS-8) & SELF-CARE
+           FITUR 3 & 4: DETEKSI DINI (DASS) & SELF-CARE
            ========================================= -->
       <section id="quizTab" class="card hidden">
-        <span class="pill-badge">DETEKSI DINI (DASS-8)</span>
+        <span class="pill-badge">DETEKSI DINI (DASS)</span>
         <h2>Cek Kondisi Batinmu Yuk 🌿</h2>
-        <p class="subtitle">Jawab 8 pertanyaan standar DASS-8 berikut sesuai yang paling menggambarkan kondisimu hari ini. Nggak ada jawaban benar atau salah kok!</p>
+        <p class="subtitle">Jawab 8 pertanyaan standar DASS berikut sesuai yang paling menggambarkan kondisimu hari ini. Nggak ada jawaban benar atau salah kok!</p>
 
         <form id="dassForm">
           <div id="questionsContainer"></div>
@@ -796,15 +796,25 @@
   <script>
     const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzf4E5Ud-3rhSBbx6yAVmvRGDi8twvZNMePXPYH_p9GnTgQ8cPyZo_LgcJhNMvteVSEbA/exec";
 
-    const dass8Questions = [
-      "1. Saya merasa bahwa saya banyak menggunakan energi",
-      "2. Saya khawatir tentang situasi di mana saya mungkin panik dan mempermalukan diri sendiri",
-      "3. Saya merasa tidak ada hal yang bisa saya harapkan",
-      "4. Saya merasa sulit untuk rileks",
-      "5. Saya merasa sedih dan murung",
-      "6. Saya merasa hampir panik",
-      "7. Saya tidak mampu menjadi antusias tentang apa saja",
-      "8. Saya merasa takut tanpa alasan yang jelas",
+    const dassQuestions = [
+      
+"1. Saya merasa bahwa diri saya menjadi marah karena hal-hal sepele.",
+"2. Saya cenderung bereaksi berlebihan terhadap suatu situasi.",
+"3. Saya merasa sulit untuk bersantai.",
+"4. Saya menemukan diri saya mudah merasa kesal.",
+"5. Saya merasa telah menghabiskan banyak energi untuk merasa cemas.",
+"6. Saya menemukan diri saya menjadi tidak sabar ketika mengalami penundaan.",
+"7. Saya merasa bahwa saya mudah tersinggung.",
+"8. Saya merasa sulit untuk beristirahat.",
+"9. Saya merasa bahwa saya sangat mudah marah.",
+"10. Saya merasa sulit untuk tenang setelah sesuatu membuat saya kesal.",
+"11. Saya sulit untuk sabar dalam menghadapi gangguan terhadap hal yang sedang saya lakukan.",
+"12. Saya sedang merasa gelisah.",
+"13. Saya tidak dapat memaklumi hal apapun yang menghalangi saya untuk menyelesaikan hal yang sedang saya lakukan.",
+"14. Saya menemukan diri saya mudah gelisah."
+
+      
+
     ];
 
     let isRegisterMode = false;
@@ -1205,7 +1215,7 @@
         "Hampir setiap waktu"
       ];
 
-      container.innerHTML = dass8Questions.map((qText, idx) => `
+      container.innerHTML = dassQuestions.map((qText, idx) => `
         <div class="quiz-item">
           <div class="quiz-q">${qText}</div>
           <div class="scale-options">
@@ -1228,7 +1238,7 @@
       const scores = [];
       let rawSum = 0;
 
-      for (let i = 0; i < dass8Questions.length; i++) {
+      for (let i = 0; i < dassQuestions.length; i++) {
         const checked = document.querySelector(`input[name="q_${i}"]:checked`);
         if (!checked) {
           showToast(`Pertanyaan nomor ${i + 1} belum dijawab nih!`);
@@ -1244,11 +1254,11 @@
       let badgeClass = "status-normal";
       let explanation = "Kondisi emosionalmu tergolong stabil hari ini. Pertahankan kebiasaan baik dan tetap jaga keseimbangan kuliah serta istirahat ya!";
 
-      if (totalScore >= 24) {
+      if (totalScore >= 28) {
         kategori = "Perlu Bantuan";
         badgeClass = "status-bantuan";
         explanation = "Skor kamu menunjukkan tingkat stres, kecemasan, atau beban emosional yang tinggi. Jangan dipendam sendirian—berbagi cerita dengan tenaga profesional bisa sangat membantu.";
-      } else if (totalScore >= 16) {
+      } else if (totalScore >= 18) {
         kategori = "Waspada";
         badgeClass = "status-waspada";
         explanation = "Kamu sedang mengalami tekanan emosional tingkat sedang. Tubuh dan pikiranmu memberi sinyal butuh jeda sejenak dan perawatan diri (self-care) yang lebih teratur.";
@@ -1259,7 +1269,7 @@
       badge.className = `status-badge ${badgeClass}`;
       badge.textContent = `Kategori: ${kategori}`;
 
-      document.getElementById("resultScoreTitle").textContent = `Total Skor DASS-8: ${totalScore}`;
+      document.getElementById("resultScoreTitle").textContent = `Total Skor DASS: ${totalScore}`;
       document.getElementById("resultExplanation").textContent = explanation;
 
       document.getElementById("urgentSupportBox").classList.remove("hidden");
